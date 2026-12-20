@@ -1,0 +1,38 @@
+# Cada noche genera catalogo/novedades.json (estrenos recientes con sus notas al día)
+# y lo publica en la web. Las apps de Popcount lo descargan al abrirse.
+# Necesita el secreto TMDB_TOKEN del repositorio (token de lectura de TMDB).
+name: Novedades del catálogo
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 04:17 UTC, todos los días
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novedades
+  cancel-in-progress: false
+
+jobs:
+  novedades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generar novedades
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: python3 herramientas/novedades.py --out catalogo/novedades.json
+      - name: Publicar si han cambiado
+        run: |
+          git add catalogo/novedades.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Novedades del catálogo $(date -u +%F)"
+          git push
