@@ -117,6 +117,9 @@ def details(c, mid):
         m["runtime"] = runtime
     if d.get("poster_path"):
         m["poster"] = d["poster_path"]
+        en = (c.get(f"/movie/{mid}", language="en-US") or {}).get("poster_path")
+        if en and en != m["poster"]:
+            m["poster_en"] = en          # póster en inglés, si es distinto del de España
     return m
 
 
