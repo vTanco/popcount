@@ -50,7 +50,9 @@
       <tr><td>Your year of birth</td><td>To choose which films we show you.</td></tr>
       <tr><td>Your films: seen, loved, disliked and watchlist, with dates, and the ratings and reviews you give them</td><td>To sync them across your devices and work out group recommendations.</td></tr>
       <tr><td>The films you dismiss (“haven't seen it”, “don't remember”, “not interested”)</td><td>So they don't come back if you change phones. Only you see them.</td></tr>
+      <tr><td>Your streaming services, if you choose them, and the country you watch in. If you don't choose a country, we store the one your phone's time zone or region indicates, which may change when you travel</td><td>So you don't have to pick them again if you change phones, and to suggest films everyone in the group can watch.</td></tr>
       <tr><td>Your groups: name, invite code and members</td><td>So you can share films with your friends.</td></tr>
+      <tr><td>The film plans you suggest (film, day, time and, if you add it, place) and whether you're going to other people's</td><td>To meet up with your group.</td></tr>
       <tr><td>Your votes in “What shall we watch?”</td><td>To find the film everyone likes.</td></tr>
       <tr><td>The films you recommend, with the optional note you write</td><td>To deliver them to the friend you choose.</td></tr>
       <tr><td>If you turn on group notifications: the identifier Apple or Google give your phone to receive them, its language and its time zone</td><td>To notify you when a friend recommends you a film, invites you to a group, suggests a plan or wants to choose what to watch. They are deleted when you sign out.</td></tr>
@@ -62,7 +64,9 @@
   <h3>Who sees what</h3>
   <ul>
     <li><strong>Members of your groups</strong> see your name, the films you've seen, love and dislike, with your ratings and reviews, your watchlist and your votes in the group's votes. You can hide a film from them on its page, with its rating and review, or choose in Settings that they only see how many you've seen.</li>
+    <li><strong>Your streaming services and country</strong> are also seen by members of your groups: they're used to find films you can all watch.</li>
     <li><strong>A recommendation</strong> is seen only by the friend you send it to.</li>
+    <li><strong>A film plan</strong>, and who's going, is seen only by the group it's suggested in.</li>
     <li><strong>The films you dismiss</strong> are seen only by you.</li>
     <li><strong>Nobody else</strong>: people who don't share a group with you can't see anything of yours. The server enforces this with access rules on every row of the database.</li>
   </ul>
@@ -94,7 +98,7 @@
   </ul>
 
   <h2>How long we keep it</h2>
-  <p>For as long as you have an account. If you delete it, your data is deleted from our database: your profile, your films, your votes, the recommendations you sent and received, and the groups you created (for their members too). Supabase backups are overwritten within a few days.</p>
+  <p>For as long as you have an account. If you delete it, your data is deleted from our database: your profile, your films, your votes, the recommendations you sent and received, your film plans, and the groups you created (for their members too). Supabase backups are overwritten within a few days.</p>
   <p>Signing out doesn't delete your account: your films stay on the server in case you sign in again.</p>
 
   <h2 id="delete-account">How to delete your account</h2>
